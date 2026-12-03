@@ -15,6 +15,8 @@ const FIELD = {
   uitdaging: 'FmOB8mBs6tvdmUquANo8',
   branche: 'rlg5Ev2RY95tJnwIjAcp',
   extra: '6FKqldQSHRKAQwS0U9Pu',
+  // Maak in GHL het veld "Heb je al een 3D configurator?" en zet het ID in Vercel als GHL_FIELD_CONFIGURATOR.
+  configurator: process.env.GHL_FIELD_CONFIGURATOR,
 };
 
 const clean = (s, n = 200) => String(s ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
@@ -38,7 +40,7 @@ async function notify(d) {
 <h2 style="margin:0 0 4px;font-size:20px;">Nieuwe demo-aanvraag</h2><p style="margin:0 0 6px;color:#6B6657;">Via termijnpartner.nl/aanvraag. Antwoord op deze mail om de aanvrager direct te mailen.</p>
 ${head('Contact')}<table style="width:100%;border-collapse:collapse;">${row('Naam', `${d.firstName} ${d.lastName}`)}${row('Telefoon', d.phone)}${row('E-mail', d.email)}</table>
 ${head('Bedrijf')}<table style="width:100%;border-collapse:collapse;">${row('Bedrijfsnaam', d.organization)}${row('Website', d.website)}${row('Jaren actief', d.jaren)}${row('Opdrachten per maand', d.opdrachten)}${row('Gem. opdrachtwaarde', d.waarde)}</table>
-${head('Werkwijze')}<table style="width:100%;border-collapse:collapse;">${row('Termijnbetaling nu', d.termijnen)}${row('Opvolging aanvragen', d.opvolging)}${row('Marketing', d.marketing)}${row('Grootste uitdaging', d.uitdaging.join(', '))}${row('Branche', d.branche.join(', '))}</table>
+${head('Werkwijze')}<table style="width:100%;border-collapse:collapse;">${row('Termijnbetaling nu', d.termijnen)}${row('Opvolging aanvragen', d.opvolging)}${row('Al een 3D configurator?', d.configurator)}${row('Marketing', d.marketing)}${row('Grootste uitdaging', d.uitdaging.join(', '))}${row('Branche', d.branche.join(', '))}</table>
 ${head('Extra informatie')}<p style="margin:0;">${d.extra ? esc(d.extra) : '<span style="color:#999">-</span>'}</p></div>`;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -64,7 +66,7 @@ export default async function handler(req, res) {
   const d = {
     firstName: clean(b.first_name, 80), lastName: clean(b.last_name, 80), phone: phone(b.phone), email: clean(b.email, 120).toLowerCase(),
     organization: clean(b.organization, 120), website: clean(b.website, 200), jaren: clean(b.jaren, 6),
-    opdrachten: clean(b.opdrachten), waarde: clean(b.waarde), termijnen: clean(b.termijnen), opvolging: clean(b.opvolging), marketing: clean(b.marketing),
+    opdrachten: clean(b.opdrachten), waarde: clean(b.waarde), termijnen: clean(b.termijnen), opvolging: clean(b.opvolging), configurator: clean(b.configurator), marketing: clean(b.marketing),
     uitdaging: list(b.uitdaging), branche: list(b.branche), extra: clean(b.extra, 2000),
   };
   const fout = [];
@@ -79,6 +81,7 @@ export default async function handler(req, res) {
   if (!d.waarde) fout.push('opdrachtwaarde');
   if (!d.termijnen) fout.push('termijnbetaling');
   if (!d.opvolging) fout.push('opvolging');
+  if (!d.configurator) fout.push('3D configurator');
   if (!d.marketing) fout.push('marketing');
   if (!d.uitdaging.length) fout.push('uitdaging');
   if (!d.branche.length) fout.push('branche');
@@ -96,10 +99,10 @@ export default async function handler(req, res) {
     email: d.email, phone: d.phone, companyName: d.organization,
     website: /^https?:\/\//i.test(d.website) ? d.website : 'https://' + d.website,
     source: 'Website aanvraagformulier',
-    tags: ['demo-aanvraag', 'website-aanvraag'],
+    tags: ['demo-aanvraag', 'website-aanvraag', /^ja/i.test(d.configurator) ? 'heeft-3d-configurator' : 'geen-3d-configurator'],
     customFields: [
       cf(FIELD.website, d.website), cf(FIELD.jaren, d.jaren), cf(FIELD.opdrachten, d.opdrachten), cf(FIELD.waarde, d.waarde),
-      cf(FIELD.termijnen, d.termijnen), cf(FIELD.opvolging, d.opvolging), cf(FIELD.marketing, d.marketing),
+      cf(FIELD.termijnen, d.termijnen), cf(FIELD.opvolging, d.opvolging), FIELD.configurator ? cf(FIELD.configurator, d.configurator) : null, cf(FIELD.marketing, d.marketing),
       cf(FIELD.uitdaging, d.uitdaging), cf(FIELD.branche, d.branche), cf(FIELD.extra, d.extra),
     ].filter(Boolean),
   };
