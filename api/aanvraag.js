@@ -102,7 +102,7 @@ export default async function handler(req, res) {
     tags: ['demo-aanvraag', 'website-aanvraag', /^ja/i.test(d.configurator) ? 'heeft-3d-configurator' : 'geen-3d-configurator'],
     customFields: [
       cf(FIELD.website, d.website), cf(FIELD.jaren, d.jaren), cf(FIELD.opdrachten, d.opdrachten), cf(FIELD.waarde, d.waarde),
-      cf(FIELD.termijnen, d.termijnen), cf(FIELD.opvolging, d.opvolging), FIELD.configurator ? cf(FIELD.configurator, d.configurator) : null, cf(FIELD.marketing, d.marketing),
+      cf(FIELD.termijnen, d.termijnen), cf(FIELD.opvolging, d.opvolging), (FIELD.configurator ? cf(FIELD.configurator, d.configurator) : { key: 'contact.heb_je_al_een_3d_configurator', field_value: d.configurator }), cf(FIELD.marketing, d.marketing),
       cf(FIELD.uitdaging, d.uitdaging), cf(FIELD.branche, d.branche), cf(FIELD.extra, d.extra),
     ].filter(Boolean),
   };
