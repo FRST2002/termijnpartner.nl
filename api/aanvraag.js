@@ -103,9 +103,7 @@ export default async function handler(req, res) {
     customFields: [
       cf(FIELD.website, d.website), cf(FIELD.jaren, d.jaren), cf(FIELD.opdrachten, d.opdrachten), cf(FIELD.waarde, d.waarde),
       cf(FIELD.termijnen, d.termijnen), cf(FIELD.opvolging, d.opvolging), (FIELD.configurator ? cf(FIELD.configurator, d.configurator) : null), cf(FIELD.marketing, d.marketing),
-      cf(FIELD.uitdaging, d.uitdaging), cf(FIELD.branche, d.branche), cf(FIELD.extra, '3D configurator: ' + d.configurator + (d.extra ? '
-
-' + d.extra : '')),
+      cf(FIELD.uitdaging, d.uitdaging), cf(FIELD.branche, d.branche), cf(FIELD.extra, '3D configurator: ' + d.configurator + (d.extra ? ' / ' + d.extra : '')),
     ].filter(Boolean),
   };
 
