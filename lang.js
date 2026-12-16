@@ -69,10 +69,36 @@
   document.body.appendChild(bar);
 
   if (active !== 'nl') {
-    // Merknaam niet laten vertalen
-    [].forEach.call(document.querySelectorAll('a,p,span'), function (el) {
-      if (/^\s*TermijnPartner\s*$/.test(el.textContent)) el.setAttribute('translate', 'no');
+    // Merknaam "TermijnPartner" nooit laten vertalen: elke voorkomen in een no-translate-span
+    var BRAND = /termijn\s?partner/i;
+    var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, OPTION: 1, SELECT: 1, NOSCRIPT: 1, IFRAME: 1, TITLE: 1 };
+    var wrap = function (root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+      while ((n = w.nextNode())) {
+        var p = n.parentNode;
+        if (!p || SKIP[p.nodeName] || !BRAND.test(n.nodeValue)) continue;
+        if (p.closest && p.closest('[translate="no"],.notranslate')) continue;
+        list.push(n);
+      }
+      list.forEach(function (node) {
+        var frag = document.createDocumentFragment(), parts = node.nodeValue.split(/(termijn\s?partner)/i);
+        parts.forEach(function (t) {
+          if (!t) return;
+          if (BRAND.test(t) && t.toLowerCase().replace(/\s/g, '') === 'termijnpartner') {
+            var sp = document.createElement('span'); sp.className = 'notranslate'; sp.setAttribute('translate', 'no'); sp.textContent = t; frag.appendChild(sp);
+          } else frag.appendChild(document.createTextNode(t));
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    };
+    // Logo's waar "Termijn" en "Partner" in aparte elementen staan
+    [].forEach.call(document.querySelectorAll('a,p,span,div'), function (el) {
+      if (/^\s*termijn\s?partner\s*$/i.test(el.textContent)) el.setAttribute('translate', 'no');
     });
+    wrap(document.body);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) { [].forEach.call(m.addedNodes, function (nd) { if (nd.nodeType === 1 && !nd.closest('[translate="no"]')) wrap(nd); }); });
+    }).observe(document.body, { childList: true, subtree: true });
     var holder = document.createElement('div');
     holder.id = 'google_translate_element';
     document.body.appendChild(holder);
