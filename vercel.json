@@ -11,10 +11,6 @@
       "destination": "/privacybeleid.html"
     },
     {
-      "source": "/marketing",
-      "destination": "/marketing.html"
-    },
-    {
       "source": "/partners",
       "destination": "/partners.html"
     },

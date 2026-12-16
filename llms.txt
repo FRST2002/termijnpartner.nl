@@ -54,5 +54,13 @@ Every page on this site supports Markdown content negotiation: request any URL w
 - Voorschot en termijnen in de bouw: wat is gebruikelijk?: https://www.termijnpartner.nl/blog-voorschot-termijnen-aannemer.html
 - Offerte niet getekend? 9 redenen en wat je eraan kunt doen: https://www.termijnpartner.nl/blog-offerte-niet-getekend.html
 - Termijnbetaling en BouwGarant of Woningborg: wat moet je weten?: https://www.termijnpartner.nl/blog-bouwgarant-woningborg-termijnbetaling.html
+- Dakkapel-offerte die wél getekend wordt: zo bouw je hem op: https://www.termijnpartner.nl/blog-dakkapel-offerte-die-getekend-wordt.html
+- Wat kost een dakkapel per maand? Zo laat je klanten het zien: https://www.termijnpartner.nl/blog-dakkapel-kosten-per-maand.html
+- Dakkapel of aanbouw: wat kiezen klanten en hoe financieren ze het?: https://www.termijnpartner.nl/blog-dakkapel-of-aanbouw-financieren.html
+- “Ik ga nog even rondkijken”: zo reageer je als bouwbedrijf: https://www.termijnpartner.nl/blog-klant-wil-nog-even-rondkijken.html
+- Klant annuleert na het tekenen: hoe ga je daar als bouwbedrijf mee om?: https://www.termijnpartner.nl/blog-klant-annuleert-na-tekenen.html
+- Wat is een 3D-configurator en waarom vragen klanten er steeds vaker om?: https://www.termijnpartner.nl/blog-wat-is-een-3d-configurator.html
+- Veranda of overkapping verkopen: zo bied je termijnbetaling aan zonder gedoe: https://www.termijnpartner.nl/blog-veranda-overkapping-termijnbetaling.html
+- 5 fouten die bouwbedrijven maken bij het aanbieden van termijnbetaling: https://www.termijnpartner.nl/blog-fouten-termijnbetaling-aanbieden.html
 - Dakkapel-configurator voor dakkapelbedrijven: https://www.termijnpartner.nl/configurator-dakkapel.html
 - Aanbouw-configurator voor aanbouw- en uitbouwbedrijven: https://www.termijnpartner.nl/configurator-aanbouw.html

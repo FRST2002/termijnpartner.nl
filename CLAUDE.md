@@ -35,7 +35,6 @@ Marketingsite van **TermijnPartner** (https://termijnpartner.nl): een platform w
 | `welkom.html` | Bedankpagina op `/welkom`, waar Stripe naartoe stuurt na een betaling. `noindex`, staat niet in menu of sitemap |
 | `retourbeleid.html` | Retour- en terugbetalingsbeleid (concept). `noindex`, **nog niet** in footer, sitemap of Markdown-spiegel; wacht op een "go" van Freek. Wel al gekoppeld in Stripe (zie hieronder) |
 | `partners.html` | **Rekenmodel voor partners/ondernemers** (zie hieronder) |
-| `marketing.html` | Interne presentatie voor een marketingpartner (zie hieronder) |
 | `intern.html` | Interne scenario-/partnercalculator (verdienmodel). Staat op `/intern`, **niet beveiligd**, wel met `noindex`-header. Op uitdrukkelijk verzoek van Freek live gezet; wijzig of verspreid de inhoud niet zonder overleg |
 | `middleware.js`, `lib/markdown-content.mjs` | Levert een Markdown-versie van pagina's aan AI-crawlers (`Accept: text/markdown`) |
 | `llms.txt`, `robots.txt`, `sitemap.xml` | Voor zoekmachines en AI-agents |
@@ -47,17 +46,17 @@ Marketingsite van **TermijnPartner** (https://termijnpartner.nl): een platform w
 `lib/markdown-content.mjs` bevat een **kopie van de paginatekst** voor AI-crawlers. Verander je tekst in een HTML-pagina (bijv. prijzen), pas dan **ook** dat bestand aan, anders spreken de twee elkaar tegen. Controleer na bewerken met `node --check lib/markdown-content.mjs`.
 
 ### Routes (`vercel.json`)
-`/about` → over-ons, `/privacy` → privacybeleid, `/welkom` → `welkom.html` (met `X-Robots-Tag: noindex`), `/marketing` → `marketing.html`, `/partners` → `partners.html`.
+`/about` → over-ons, `/privacy` → privacybeleid, `/welkom` → `welkom.html` (met `X-Robots-Tag: noindex`), `/partners` → `partners.html`.
 `/offerte`, `/hollandstotaalbouw-dakkapel` en `/hollandstotaalbouw-offerte` → de gelijknamige `.html` (alle met `noindex`).
 `/intern` → `intern.html` (met `X-Robots-Tag: noindex`), `/partners` → `partners.html` (ook `/partners.html` werkt nog). Een redirect van `.html` naar `/partners` is bewust niet ingesteld om een redirect-lus te vermijden; eerst testen als dat gewenst is.
 
-## Wachtwoord op /partners, /marketing en /intern
+## Wachtwoord op /partners en /intern
 
 Deze drie pagina's (en hun `.html`-adressen) zitten achter een wachtwoordscherm. Dat zit in `middleware.js` (server-side, draait vóór de pagina wordt uitgeleverd) en zet na een juist wachtwoord een cookie (`tp_auth`, 24 uur).
 - Het wachtwoord staat **niet** in de code, alleen de SHA-256-hash. Het wachtwoord is bij Freek bekend.
 - Ander wachtwoord instellen: zet in Vercel (Project → Settings → Environment Variables) `PARTNER_PASSWORD` en deploy opnieuw. De variabele wint van de ingebouwde waarde en maakt de hash in de code onbruikbaar.
 - Nieuwe beveiligde pagina: voeg het pad (met en zonder `.html`) toe aan `PROTECTED_PATHS` in `middleware.js`.
-- **Beperkingen (eerlijk zijn hierover):** de repo is openbaar, dus de bronbestanden (`partners.html`, `marketing.html`, `intern.html`) en de hash zijn op GitHub te lezen; het wachtwoord is kort en daardoor te raden. Dit houdt toevallige bezoekers tegen, geen vastberaden mensen. Echte afscherming vraagt een privé-repo of een andere hostingvorm.
+- **Beperkingen (eerlijk zijn hierover):** de repo is openbaar, dus de bronbestanden (`partners.html`, `intern.html`) en de hash zijn op GitHub te lezen; het wachtwoord is kort en daardoor te raden. Dit houdt toevallige bezoekers tegen, geen vastberaden mensen. Echte afscherming vraagt een privé-repo of een andere hostingvorm.
 - Test na elke wijziging aan `middleware.js` met een nagebootste `next()` (zie hoe dit eerder is gedaan) en controleer op de live site dat `/` en de andere pagina's gewoon open blijven.
 
 ## Pagina `partners.html` — rekenmodel
@@ -86,13 +85,9 @@ Test-aanpak: de rekenlogica zit in het `<script>` onderaan. Haal het eruit, draa
 
 Mobiel: let op dat knoppen op iOS standaard blauwe tekst krijgen; `.opt` heeft daarom expliciet een tekstkleur. Vraag-labels staan op smalle schermen boven de waarde.
 
-## Pagina `marketing.html` — interne presentatie
+## Pagina `marketing.html`
 
-Interactieve presentatie voor een marketingpartner (Dak-marketing). Bevat een eigen rekenmodel met een onderlinge verdeling van opbrengsten tussen partijen. Dit staat **openbaar** op `/marketing` en heeft **geen `noindex`**. Bekende punten:
-- Transactievergoeding is vastgezet op 10% (slider verwijderd op verzoek).
-- De knop "Download HTML" onderaan verwijst naar een bestand dat niet op de site staat (404).
-- Voor het eerst plaatsen is het bestand **ongewijzigd** overgenomen op uitdrukkelijke wens van Freek.
-Overweeg een `noindex`-header of de repo/pagina privé te maken als de inhoud niet openbaar hoort te zijn.
+Verwijderd op 16-12-2026 (stond openbaar op `/marketing`). Het bestand staat nog wel in de git-geschiedenis van de openbare repo.
 
 ## Homepage — wat is bewust veranderd
 

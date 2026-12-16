@@ -29,14 +29,13 @@ function notFoundMarkdown(pathname) {
 }
 
 // ---------------------------------------------------------------------------
-// Wachtwoordbeveiliging voor de interne pagina's (/partners, /marketing, /intern).
+// Wachtwoordbeveiliging voor de interne pagina's (/partners, /intern).
 // Server-side: zonder geldige cookie wordt de pagina zelf niet uitgeleverd.
 // Het wachtwoord staat NIET in de code, alleen de SHA-256-hash ervan. Wil je een
 // ander wachtwoord, zet dan in Vercel de omgevingsvariabele PARTNER_PASSWORD.
 // ---------------------------------------------------------------------------
 const PROTECTED_PATHS = new Set([
   '/partners', '/partners.html',
-  '/marketing', '/marketing.html',
   '/intern', '/intern.html',
 ]);
 const DEFAULT_PASSWORD_HASH = '1cab9d3839cba833fba50d6d1a816d99720240737c09b6a83e218ae05f66ccdd';
