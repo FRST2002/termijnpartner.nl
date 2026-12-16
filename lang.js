@@ -27,13 +27,13 @@
 
   var style = document.createElement('style');
   style.textContent =
-    '.tp-lang{position:fixed;left:18px;bottom:18px;z-index:999998;display:flex;align-items:center;gap:6px;padding:5px;background:#fff;border:1px solid rgba(28,27,25,.12);border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);font:800 11px/1 Manrope,system-ui,sans-serif}' +
-    '.tp-lang button{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:pointer;background-color:#eee;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:inherit}' +
-    '.tp-lang button .tp-t{background:#fff;color:#1C1B19;padding:4px 6px;border-radius:999px;letter-spacing:.04em;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
+    '.tp-lang{position:fixed;left:18px;bottom:18px;z-index:999998;display:flex;align-items:center;gap:5px;padding:4px;background:#fff;border:1px solid rgba(28,27,25,.12);border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);font:800 10px/1 Manrope,system-ui,sans-serif}' +
+    '.tp-lang button{position:relative;width:32px;height:32px;padding:0;border:0;border-radius:50%;cursor:pointer;background-color:#eee;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:inherit}' +
+    '.tp-lang button .tp-t{background:#fff;color:#1C1B19;padding:3px 5px;border-radius:999px;letter-spacing:.04em;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
     '.tp-lang button:hover{filter:brightness(1.06)}' +
-    '.tp-lang .tp-cur{box-shadow:0 0 0 2px #fff,0 0 0 4px #1C1B19}.tp-lang:not(.open) .tp-cur{box-shadow:none}' +
+    '.tp-lang .tp-cur{box-shadow:0 0 0 1.5px #fff,0 0 0 3px #1C1B19}.tp-lang:not(.open) .tp-cur{box-shadow:none}' +
     '.tp-lang .tp-opt{display:none}.tp-lang.open .tp-opt{display:flex}' +
-    '@media(max-width:768px){.tp-lang{left:12px;bottom:12px}.tp-lang button{width:38px;height:38px}}' +
+    '@media(max-width:768px){.tp-lang{left:12px;bottom:12px}.tp-lang button{width:30px;height:30px}}' +
     'body{top:0!important}.skiptranslate>iframe,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}' +
     '#google_translate_element{display:none}.goog-text-highlight{background:none!important;box-shadow:none!important}';
   document.head.appendChild(style);
