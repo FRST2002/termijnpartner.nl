@@ -1,0 +1,69 @@
+/* Taalkeuze (NL / EN / PT) linksonder. Vertaalt de pagina via Google Translate.
+   Voor Nederlandse bezoekers wordt niets van Google geladen: het script komt pas
+   bij een gekozen taal (cookie "googtrans"). */
+(function () {
+  var LANGS = [['nl', 'NL', 'Nederlands'], ['en', 'EN', 'English'], ['pt', 'PT', 'Português']];
+
+  function cur() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/nl\/([a-z]{2})/);
+    return m && (m[1] === 'en' || m[1] === 'pt') ? m[1] : 'nl';
+  }
+  function setCookie(v) {
+    var host = location.hostname, parts = host.split('.'), base = parts.length > 1 ? '.' + parts.slice(-2).join('.') : host;
+    var exp = v ? '' : ';expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    var val = v ? '/nl/' + v : '';
+    [null, host, base].forEach(function (d) {
+      document.cookie = 'googtrans=' + val + ';path=/' + (d ? ';domain=' + d : '') + exp + ';SameSite=Lax';
+    });
+  }
+
+  var style = document.createElement('style');
+  style.textContent =
+    '.tp-lang{position:fixed;left:18px;bottom:18px;z-index:999998;display:flex;gap:2px;padding:4px;background:#fff;border:1px solid rgba(28,27,25,.12);border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);font:700 12px/1 Manrope,system-ui,sans-serif}' +
+    '.tp-lang button{border:0;background:transparent;color:#4a463d;padding:9px 11px;border-radius:999px;cursor:pointer;font:inherit;letter-spacing:.04em}' +
+    '.tp-lang button:hover{color:#A67D22}' +
+    '.tp-lang button[aria-pressed="true"]{background:#1C1B19;color:#fff}' +
+    '@media(max-width:768px){.tp-lang{left:12px;bottom:12px}.tp-lang button{padding:8px 10px}}' +
+    'body{top:0!important}.skiptranslate>iframe,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}' +
+    '#google_translate_element{display:none}.goog-text-highlight{background:none!important;box-shadow:none!important}';
+  document.head.appendChild(style);
+
+  var active = cur();
+  var bar = document.createElement('div');
+  bar.className = 'tp-lang notranslate';
+  bar.setAttribute('translate', 'no');
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Taal / Language / Idioma');
+  LANGS.forEach(function (l) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = l[1];
+    b.title = l[2];
+    b.setAttribute('lang', l[0]);
+    b.setAttribute('aria-pressed', String(l[0] === active));
+    b.addEventListener('click', function () {
+      if (l[0] === active) return;
+      setCookie(l[0] === 'nl' ? '' : l[0]);
+      location.reload();
+    });
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+
+  if (active !== 'nl') {
+    // Merknaam niet laten vertalen
+    [].forEach.call(document.querySelectorAll('a,p,span'), function (el) {
+      if (/^\s*TermijnPartner\s*$/.test(el.textContent)) el.setAttribute('translate', 'no');
+    });
+    var holder = document.createElement('div');
+    holder.id = 'google_translate_element';
+    document.body.appendChild(holder);
+    window.tpTranslateInit = function () {
+      new google.translate.TranslateElement({ pageLanguage: 'nl', includedLanguages: 'nl,en,pt', autoDisplay: false }, 'google_translate_element');
+    };
+    var s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=tpTranslateInit';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+})();
