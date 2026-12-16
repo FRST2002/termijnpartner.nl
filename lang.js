@@ -17,15 +17,23 @@
     });
   }
 
+  var FLAGS = {
+    nl: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 6"><path fill="#21468B" d="M0 0h9v6H0z"/><path fill="#fff" d="M0 0h9v4H0z"/><path fill="#AE1C28" d="M0 0h9v2H0z"/></svg>',
+    en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30"><clipPath id="t"><path d="M30 15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path fill="#012169" d="M0 0v30h60V0z"/><path stroke="#fff" stroke-width="6" d="M0 0l60 30M60 0L0 30"/><path clip-path="url(#t)" stroke="#C8102E" stroke-width="4" d="M0 0l60 30M60 0L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></svg>',
+    pt: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><path fill="#FF0000" d="M0 0h30v20H0z"/><path fill="#006600" d="M0 0h12v20H0z"/><circle cx="12" cy="10" r="4" fill="#FFCC00"/></svg>',
+    es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2"><path fill="#AA151B" d="M0 0h3v2H0z"/><path fill="#F1BF00" d="M0 .5h3v1H0z"/></svg>'
+  };
+  function flagUrl(c) { return 'url("data:image/svg+xml,' + encodeURIComponent(FLAGS[c]) + '")'; }
+
   var style = document.createElement('style');
   style.textContent =
-    '.tp-lang{position:fixed;left:18px;bottom:18px;z-index:999998;display:flex;align-items:center;gap:2px;padding:4px;background:#fff;border:1px solid rgba(28,27,25,.12);border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);font:700 12px/1 Manrope,system-ui,sans-serif}' +
-    '.tp-lang button{border:0;background:transparent;color:#4a463d;padding:9px 11px;border-radius:999px;cursor:pointer;font:inherit;letter-spacing:.04em}' +
-    '.tp-lang button:hover{color:#A67D22}' +
-    '.tp-lang .tp-cur{color:#1C1B19}' +
-    '.tp-lang .tp-opt{display:none}.tp-lang.open .tp-opt{display:block}' +
-    '.tp-lang.open .tp-cur{background:#1C1B19;color:#fff}' +
-    '@media(max-width:768px){.tp-lang{left:12px;bottom:12px}.tp-lang button{padding:8px 10px}}' +
+    '.tp-lang{position:fixed;left:18px;bottom:18px;z-index:999998;display:flex;align-items:center;gap:6px;padding:5px;background:#fff;border:1px solid rgba(28,27,25,.12);border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.18);font:800 11px/1 Manrope,system-ui,sans-serif}' +
+    '.tp-lang button{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:pointer;background-color:#eee;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;font:inherit}' +
+    '.tp-lang button .tp-t{background:#fff;color:#1C1B19;padding:4px 6px;border-radius:999px;letter-spacing:.04em;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
+    '.tp-lang button:hover{filter:brightness(1.06)}' +
+    '.tp-lang .tp-cur{box-shadow:0 0 0 2px #fff,0 0 0 4px #1C1B19}.tp-lang:not(.open) .tp-cur{box-shadow:none}' +
+    '.tp-lang .tp-opt{display:none}.tp-lang.open .tp-opt{display:flex}' +
+    '@media(max-width:768px){.tp-lang{left:12px;bottom:12px}.tp-lang button{width:38px;height:38px}}' +
     'body{top:0!important}.skiptranslate>iframe,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}' +
     '#google_translate_element{display:none}.goog-text-highlight{background:none!important;box-shadow:none!important}';
   document.head.appendChild(style);
@@ -39,7 +47,8 @@
   var cb = document.createElement('button');
   cb.type = 'button';
   cb.className = 'tp-cur';
-  cb.textContent = active.toUpperCase();
+  cb.innerHTML = '<span class="tp-t">' + active.toUpperCase() + '</span>';
+  cb.style.backgroundImage = flagUrl(active);
   cb.setAttribute('aria-haspopup', 'true');
   cb.setAttribute('aria-expanded', 'false');
   cb.title = 'Taal / Language / Idioma';
@@ -54,7 +63,8 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'tp-opt';
-    b.textContent = l[1];
+    b.innerHTML = '<span class="tp-t">' + l[1] + '</span>';
+    b.style.backgroundImage = flagUrl(l[0]);
     b.title = l[2];
     b.setAttribute('lang', l[0]);
     b.addEventListener('click', function () {
