@@ -1,12 +1,12 @@
-/* Taalkeuze (NL / EN / PT) linksonder. Vertaalt de pagina via Google Translate.
+/* Taalkeuze (NL / EN / PT / ES) linksonder. Vertaalt de pagina via Google Translate.
    Voor Nederlandse bezoekers wordt niets van Google geladen: het script komt pas
    bij een gekozen taal (cookie "googtrans"). */
 (function () {
-  var LANGS = [['nl', 'NL', 'Nederlands'], ['en', 'EN', 'English'], ['pt', 'PT', 'Português']];
+  var LANGS = [['nl', 'NL', 'Nederlands'], ['en', 'EN', 'English'], ['pt', 'PT', 'Português'], ['es', 'ES', 'Español']];
 
   function cur() {
     var m = document.cookie.match(/(?:^|;\s*)googtrans=\/nl\/([a-z]{2})/);
-    return m && (m[1] === 'en' || m[1] === 'pt') ? m[1] : 'nl';
+    return m && (m[1] === 'en' || m[1] === 'pt' || m[1] === 'es') ? m[1] : 'nl';
   }
   function setCookie(v) {
     var host = location.hostname, parts = host.split('.'), base = parts.length > 1 ? '.' + parts.slice(-2).join('.') : host;
@@ -77,7 +77,7 @@
     holder.id = 'google_translate_element';
     document.body.appendChild(holder);
     window.tpTranslateInit = function () {
-      new google.translate.TranslateElement({ pageLanguage: 'nl', includedLanguages: 'nl,en,pt', autoDisplay: false }, 'google_translate_element');
+      new google.translate.TranslateElement({ pageLanguage: 'nl', includedLanguages: 'nl,en,pt,es', autoDisplay: false }, 'google_translate_element');
     };
     var s = document.createElement('script');
     s.src = 'https://translate.google.com/translate_a/element.js?cb=tpTranslateInit';

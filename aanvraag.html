@@ -97,7 +97,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <div class="grid">
         <div class="fld"><label for="jaren">Hoeveel jaar bestaat je bedrijf? <span class="req">*</span></label><input id="jaren" name="jaren" type="number" min="0" step="any" inputmode="decimal" placeholder="Bijvoorbeeld 5" required><div class="msg">Vul een getal in.</div></div>
         <div class="fld"><label for="opdrachten">Opdrachten per maand (gemiddeld) <span class="req">*</span></label>
-          <select id="opdrachten" name="opdrachten" required><option value="">Selecteer een optie</option><option>1-5 opdrachten</option><option>5-10 opdrachten</option><option>10-25 opdrachten</option><option>25+ opdrachten</option></select><div class="msg">Maak een keuze.</div></div>
+          <select id="opdrachten" name="opdrachten" required><option value="">Selecteer een optie</option><option value="1-5 opdrachten">1-5 opdrachten</option><option value="5-10 opdrachten">5-10 opdrachten</option><option value="10-25 opdrachten">10-25 opdrachten</option><option value="25+ opdrachten">25+ opdrachten</option></select><div class="msg">Maak een keuze.</div></div>
         <div class="fld full"><label for="waarde">Gemiddelde opdrachtwaarde <span class="req">*</span></label>
           <select id="waarde" name="waarde" required><option value="">Selecteer een optie</option><option value="Minder dan €5.000">Minder dan €5.000</option><option value="€5.000 - €15.000">€5.000 - €15.000</option><option value="€15.000 - €50.000">€15.000 - €50.000</option><option value="€50.000 of meer">€50.000 of meer</option></select><div class="msg">Maak een keuze.</div></div>
       </div>
@@ -107,11 +107,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <h2>Betalen en opvolging</h2>
       <div class="grid">
         <div class="fld"><label for="termijnen">Bieden jullie al termijnbetaling aan? <span class="req">*</span></label>
-          <select id="termijnen" name="termijnen" required><option value="">Selecteer een optie</option><option>Nee, nog niet</option><option>Ja, via een finance partner</option><option>Ja, via een eigen interne betalingsregeling</option></select><div class="msg">Maak een keuze.</div></div>
+          <select id="termijnen" name="termijnen" required><option value="">Selecteer een optie</option><option value="Nee, nog niet">Nee, nog niet</option><option value="Ja, via een finance partner">Ja, via een finance partner</option><option value="Ja, via een eigen interne betalingsregeling">Ja, via een eigen interne betalingsregeling</option></select><div class="msg">Maak een keuze.</div></div>
         <div class="fld"><label for="opvolging">Hoe volgen jullie aanvragen op? <span class="req">*</span></label>
-          <select id="opvolging" name="opvolging" required><option value="">Selecteer een optie</option><option>Voornamelijk handmatig</option><option>Met een CRM-systeem</option><option>Met geautomatiseerde opvolging</option><option>Er is nog geen vast opvolgproces</option></select><div class="msg">Maak een keuze.</div></div>
+          <select id="opvolging" name="opvolging" required><option value="">Selecteer een optie</option><option value="Voornamelijk handmatig">Voornamelijk handmatig</option><option value="Met een CRM-systeem">Met een CRM-systeem</option><option value="Met geautomatiseerde opvolging">Met geautomatiseerde opvolging</option><option value="Er is nog geen vast opvolgproces">Er is nog geen vast opvolgproces</option></select><div class="msg">Maak een keuze.</div></div>
         <div class="fld full"><label for="configurator">Heb je al een 3D configurator? <span class="req">*</span></label>
-          <select id="configurator" name="configurator" required><option value="">Selecteer een optie</option><option>Ja, ik heb al een 3D configurator</option><option>Nee, ik heb nog geen 3D configurator</option></select><div class="msg">Maak een keuze.</div></div>
+          <select id="configurator" name="configurator" required><option value="">Selecteer een optie</option><option value="Ja, ik heb al een 3D configurator">Ja, ik heb al een 3D configurator</option><option value="Nee, ik heb nog geen 3D configurator">Nee, ik heb nog geen 3D configurator</option></select><div class="msg">Maak een keuze.</div></div>
       </div>
     </div>
 
@@ -119,7 +119,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
       <h2>Marketing en uitdaging</h2>
       <div class="grid">
         <div class="fld full"><label for="marketing">Hoe is jullie marketing geregeld? <span class="req">*</span></label>
-          <select id="marketing" name="marketing" required><option value="">Selecteer een optie</option><option>Wij verzorgen onze marketing zelf intern</option><option>Wij besteden onze marketing uit</option><option>Een combinatie van bovenstaande</option><option>Wij doen momenteel weinig/geen marketing</option></select><div class="msg">Maak een keuze.</div></div>
+          <select id="marketing" name="marketing" required><option value="">Selecteer een optie</option><option value="Wij verzorgen onze marketing zelf intern">Wij verzorgen onze marketing zelf intern</option><option value="Wij besteden onze marketing uit">Wij besteden onze marketing uit</option><option value="Een combinatie van bovenstaande">Een combinatie van bovenstaande</option><option value="Wij doen momenteel weinig/geen marketing">Wij doen momenteel weinig/geen marketing</option></select><div class="msg">Maak een keuze.</div></div>
         <div class="fld full"><span class="lbl">Wat is jullie grootste commerciële uitdaging? <span class="req">*</span> <span style="font-weight:500;color:var(--muted)">(meerdere mogelijk)</span></span>
           <div class="chips" id="uitdaging" data-need="1">
             <input type="checkbox" id="u1" value="Klanten vinden de investering te hoog"><label for="u1">Investering te hoog voor klanten</label>
@@ -187,5 +187,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);bo
   });
 })();
 </script>
+  <script src="/lang.js" defer></script>
 </body>
 </html>
