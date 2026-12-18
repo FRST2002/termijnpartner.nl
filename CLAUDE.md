@@ -11,12 +11,13 @@ Marketingsite van **TermijnPartner** (https://termijnpartner.nl): een platform w
 - Eigenaar/gebruiker: Freek (Tada Solutions). Taal van de site en van het overleg: **Nederlands**.
 - GitHub: `FRST2002/termijnpartner.nl`, branch `main`.
 - Hosting: **Vercel**, gekoppeld aan deze repo. Een push naar `main` zet de site automatisch live.
-- Lokale map: `C:\A-Bedrijf\termijnpartner.nl`. De oude map `C:\A-Bedrijf\TermijnPartner` is een oudere losse kopie, geen git-repo; gebruik die niet meer voor de website. **Uitzondering:** daarin staat de submap `3d-configurator` met de bron van de dakkapel-configurator en de generator voor klantversies (zie "Dakkapel-configurator"); die staat niet in git, dus maak er af en toe een back-up van.
+- Lokale map: `C:\A-Bedrijf\termijnpartner.nl`. De map `C:\A-Bedrijf\TermijnPartner` is Freeks werkmap (geen git-repo; Claude Code wordt meestal daar gestart) met een eigen `CLAUDE.md`; de losse sitebestanden daarin zijn een oude kopie: gebruik die niet voor de website. **Uitzondering:** daarin staat de submap `3d-configurator` met de bron van de dakkapel-configurator en de generator voor klantversies (zie "Dakkapel-configurator"); die staat niet in git, dus maak er af en toe een back-up van.
 
 ## Werkafspraken (belangrijk)
 
 - **Altijd direct pushen** (op verzoek van Freek): na elke doorgevoerde wijziging meteen committen en pushen naar `main`, zonder eerst "Zal ik pushen?" te vragen. Elke push gaat live, dus controleer de wijziging vóór het pushen goed.
 - Laat na het pushen kort zien wat er veranderd is en noem de commit.
+- **CLAUDE.md altijd actueel** (vaste afspraak Freek, 2026-12-18): werk dit bestand bij in dezelfde commit als elke wijziging die structuur, werkwijze, instellingen of afspraken verandert (nieuwe pagina's, API's, Vercel-variabelen (alleen namen), open punten). Werk ook `C:\A-Bedrijf\TermijnPartner\CLAUDE.md` bij als daar iets verandert. Doel: een nieuwe chat (ook met een ander account of op een andere pc) kan direct verder. Let op: dit bestand is openbaar op GitHub.
 - Vercel deployt **traag**: meestal 3–5 minuten, soms langer. Zeg dus niet "over een minuut live". Controleer eventueel `https://api.github.com/repos/FRST2002/termijnpartner.nl/commits/<sha>/status`.
 - Eindgebruikers zijn ondernemers/installateurs, **geen rekenwonders**: kort, simpel, weinig tekst. Geen jargon, **geen rentes noemen** op de partnerspagina.
 - Noem het bedrijf altijd **"TermijnPartner"**, nooit "wij" of "ons".
