@@ -39,7 +39,7 @@ Marketingsite van **TermijnPartner** (https://termijnpartner.nl): een platform w
 | `intern.html` | Interne scenario-/partnercalculator (verdienmodel). Staat op `/intern`, **niet beveiligd**, wel met `noindex`-header. Op uitdrukkelijk verzoek van Freek live gezet; wijzig of verspreid de inhoud niet zonder overleg |
 | `middleware.js`, `lib/markdown-content.mjs` | Levert een Markdown-versie van pagina's aan AI-crawlers (`Accept: text/markdown`) |
 | `llms.txt`, `robots.txt`, `sitemap.xml` | Voor zoekmachines en AI-agents |
-| `offerte.html`, `api/quote.js` | Offertepagina en offerte-API (zie "Dakkapel-configurator"). Route `/offerte`, `noindex`. De eigen 3D-tool `dakkapel-config.html` is op 28-11-2026 van de site gehaald (staat nog in de git-historie; bron in `TermijnPartnerd-configurator`). De nieuwe configurator wordt via embed van `configurator.jordyvps.xyz` getoond |
+| `offerte.html`, `api/quote.js` | Offertepagina en offerte-API (zie "Dakkapel-configurator"). Route `/offerte`, `noindex`. De eigen 3D-tool `dakkapel-config.html` is op 28-11-2026 van de site gehaald (staat nog in de git-historie; bron in `TermijnPartnerd-configurator`). De configurators worden via embed van `configurator.termijnpartner.nl` getoond (`<script src=".../embed.js" data-company="termijnpartner">` = dakkapel, op home, `branche-dakkapellen.html` en `configurator-dakkapel.html`; `data-company="termijnpartner-aanbouw"` = aanbouw, op `configurator-aanbouw.html`) |
 | `hollandstotaalbouw-dakkapel.html`, `hollandstotaalbouw-offerte.html`, `hollandstotaalbouw-logo.svg` | Klantversie van de configurator voor Holland's Totaalbouw (**gegenereerd**, niet met de hand bewerken) |
 | `vercel.json` | Routes (zie hieronder) |
 
