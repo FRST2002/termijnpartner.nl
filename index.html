@@ -162,7 +162,7 @@
   <link rel="stylesheet" href="tailwind-built.css">
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body class="bg-brand-white text-brand-dark-grey antialiased">
 
@@ -276,9 +276,19 @@
         <p class="mt-4 text-brand-dark-grey/80 max-w-2xl reveal">Een korte video: wat er met offertes gebeurt en hoe termijnbetaling dat verandert, met het aankoopbedrag vooraf voor jou.</p>
         <div class="vid-grid mt-10" style="grid-template-columns:1fr">
           <figure class="vid-card reveal">
-            <video controls preload="none" playsinline poster="/videos/homepage-uitleg.jpg" aria-label="Uitlegvideo: zo werkt termijnbetaling voor bouwbedrijven">
-              <source src="/videos/homepage-uitleg.mp4" type="video/mp4">
-            </video>
+            <div class="vid-wrap">
+              <video id="homeVideo" controls preload="none" playsinline poster="/videos/homepage-uitleg.jpg" aria-label="Uitlegvideo: zo werkt termijnbetaling voor bouwbedrijven">
+                <source src="/videos/homepage-uitleg.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="vid-play" id="homeVideoPlay" aria-label="Video afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+            </div>
+            <script>
+              (function(){var v=document.getElementById('homeVideo'),b=document.getElementById('homeVideoPlay');if(!v||!b)return;
+                b.addEventListener('click',function(){v.play();});
+                v.addEventListener('play',function(){b.style.display='none';});
+                v.addEventListener('ended',function(){b.style.display='';});
+              })();
+            </script>
           </figure>
         </div>
         <div class="mt-10 text-center"><a href="/aanvraag" class="inline-flex btn-primary px-8 py-4 rounded-lg font-bold text-lg">Plan een vrijblijvende demo</a></div>

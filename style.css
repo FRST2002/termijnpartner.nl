@@ -1521,3 +1521,8 @@ nav[aria-label="Hoofdnavigatie"] a, nav[aria-label="Hoofdnavigatie"] .nav-dd-btn
   nav[aria-label="Hoofdnavigatie"] { gap: 14px; }
   nav[aria-label="Hoofdnavigatie"] a, nav[aria-label="Hoofdnavigatie"] .nav-dd-btn { font-size: 13px; }
 }
+
+.vid-wrap{position:relative}
+.vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:#1C1B19;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.vid-play svg{width:40px;height:40px;margin-left:5px}
+.vid-play:hover{transform:translate(-50%,-50%) scale(1.07)}
