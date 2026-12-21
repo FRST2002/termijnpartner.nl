@@ -21,7 +21,7 @@ Marketingsite van **TermijnPartner** (https://termijnpartner.nl): een platform w
 - Vercel deployt **traag**: meestal 3–5 minuten, soms langer. Zeg dus niet "over een minuut live". Controleer eventueel `https://api.github.com/repos/FRST2002/termijnpartner.nl/commits/<sha>/status`.
 - Eindgebruikers zijn ondernemers/installateurs, **geen rekenwonders**: kort, simpel, weinig tekst. Geen jargon, **geen rentes noemen** op de partnerspagina.
 - Noem het bedrijf altijd **"TermijnPartner"**, nooit "wij" of "ons".
-- Toon op de partnerspagina **nooit de opbrengst van TermijnPartner** (de ondernemer en diens concurrenten kunnen meekijken). Laat zien wat het de **ondernemer oplevert**: extra omzet, 100% vooraf, maandbedrag voor de klant. De transactievergoeding (10% + btw) blijft zichtbaar als prijs bij de opties. De € 1.000 per maand voor CRM en Finance staat op verzoek van Freek **niet** meer op de pagina; noem die dus in het gesprek.
+- Toon op de partnerspagina **nooit de opbrengst van TermijnPartner** (de ondernemer en diens concurrenten kunnen meekijken). Laat zien wat het de **ondernemer oplevert**: extra omzet, tot 100% vooraf, maandbedrag voor de klant. De transactievergoeding (10% + btw) blijft zichtbaar als prijs bij de opties. De € 1.000 per maand voor CRM en Finance staat op verzoek van Freek **niet** meer op de pagina; noem die dus in het gesprek.
 - Wijzig niets buiten wat gevraagd is. Als iets onduidelijk is: korte vraag, niet raden.
 - Ik (Claude) zie niet wat jij op je scherm ziet. Vraag bij opmaakproblemen om een screenshot (en welk toestel: iPhone/Android/desktop).
 
@@ -99,7 +99,7 @@ Verwijderd op 16-12-2026 (stond openbaar op `/marketing`). Het bestand staat nog
 - **Demo-knoppen (18-11-2026, op verzoek van Freek):** alle knoppen "Meld je aan" (en "Ontdek wat jouw lijst oplevert") openen nu het eigen meerstappenformulier **`/aanvraag`** (`aanvraag.html`, 6 stappen, alle vragen verplicht behalve "Extra informatie"). Dit vervangt het oude LeadConnector-formulier `bYDlvExK6tucU9AsZyhD`; **niet terugzetten**. De oude agenda (booking-widget `9FMYDV2YsBBCcbMCHCcm`) blijft weg. Nieuwe knop zonder eigen context? Gebruik **"Meld je aan"** met `href="/aanvraag"`. De homepage-sectie `#contact` toont een kaart met die knop (geen iframe meer).
 - Bewust **niet** aangepast (alleen knoppen en agenda zijn gewijzigd): lopende teksten met het woord "demo" (blog-CTA's "Plan een vrijblijvende demo…", "Stap 1: Plan een demo" in `blog-hoe-snel-starten.html`, de eyebrow "Demo" en "Persoonlijke demo" in de formuliersectie op de homepage, de privacytekst over "demo plannen"). Bespreek met Freek of die ook moeten worden aangepast. Let op: onderaan de homepage-footer staat een restant "Plan een demo in op de documenten te ontvangen" (`href="#"`); dat is waarschijnlijk een foutje.
 - "Let op! Geld lenen kost geld" is op uitdrukkelijk verzoek van Freek van **alle** pagina's gehaald (de ondernemer leent zelf niet). Niet terugzetten.
-- "Geld vooraf" bij de 100%-vermeldingen.
+- "Geld vooraf" bij de 100%-vermeldingen. Formulering (Freek, 21-12-2026): altijd **"tot 100%"** vooraf, niet "100%".
 - Aanvraagformulier `/aanvraag`: stuurt via `api/aanvraag.js` een contact (upsert) naar GoHighLevel met tags `demo-aanvraag` en `website-aanvraag` en de antwoorden in de bestaande aangepaste velden, en zet het contact rechtstreeks in de workflow (`GHL_WORKFLOW_ID`). Vercel-variabelen (alleen namen): `GHL_TOKEN` (secret), `GHL_LOCATION_ID`, `GHL_WORKFLOW_ID`; optioneel `RESEND_API_KEY` + `NOTIFY_EMAIL` voor een mailmelding (nu niet gebruikt: de melding loopt via een Internal Notification in de GHL-workflow). Geen verborgen spamveld gebruiken: browser-autofill vulde dat in waardoor aanvragen stilletjes werden overgeslagen.
 - `style.css`: op desktop krijgen twee witte secties onder elkaar minder tussenruimte (`section.bg-white + section.bg-white`). CSS wordt geladen met `?v=14` (alleen in `index.html`; verhoog daar het nummer na een CSS-wijziging).
 - **Homepage-video (21-12-2026):** sectie `#uitleg-video` "Zie hoe het werkt voor bouwbedrijven!" heeft één video (`videos/homepage-uitleg.mp4` + `.jpg`, staand 576x1024, 89 s) met een grote gouden afspeelknop in het midden (`.vid-wrap`/`.vid-play` in `style.css`, klein script ernaast). Vervangen = nieuwe mp4 + poster onder dezelfde naam zetten. `videos/dakkapel-uitleg-animatie.*` wordt nog alleen op `branche-dakkapellen.html` gebruikt.
@@ -134,7 +134,7 @@ Verwijderd op 16-12-2026 (stond openbaar op `/marketing`). Het bestand staat nog
 ## Feiten over het product (uit de site, niet verzinnen)
 
 - Klant kiest zelf maandbedrag en looptijd; **tot 180 maanden**, maximum verschilt per branche. Aanbetaling is optioneel.
-- Het bedrijf krijgt **100% van het bedrag vooraf**; de klant betaalt terug aan de financieringspartner.
+- Het bedrijf krijgt **altijd tot 100% van het bedrag, vooraf**; de klant betaalt terug aan de financieringspartner.
 - Rente verschilt per klant en wordt door de financieringspartner vooraf besproken. TermijnPartner zelf verstrekt het krediet niet.
 - De knop "Meld je aan" (aanvraagformulier) en de WhatsApp-links staan in de header/CTA's van de pagina's; hergebruik die zoals ze er staan.
 
