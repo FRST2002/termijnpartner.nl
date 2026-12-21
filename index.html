@@ -162,7 +162,7 @@
   <link rel="stylesheet" href="tailwind-built.css">
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="bg-brand-white text-brand-dark-grey antialiased">
 
@@ -266,6 +266,76 @@
             <p class="trust-sub">TermijnPartner verkoopt ook voor je</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ========== UITLEGVIDEO'S ========== -->
+    <section id="uitleg-video" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-4xl text-brand-black tracking-tight gold-accent reveal">Zie hoe het werkt voor bouwbedrijven!</h2>
+        <p class="mt-4 text-brand-dark-grey/80 max-w-2xl reveal">Een korte video: wat er met offertes gebeurt en hoe termijnbetaling dat verandert, met het aankoopbedrag vooraf voor jou.</p>
+        <div class="vid-grid mt-10" style="grid-template-columns:1fr">
+          <figure class="vid-card reveal">
+            <div class="vid-wrap">
+              <video id="homeVideo" controls preload="none" playsinline poster="/videos/homepage-uitleg.jpg" aria-label="Uitlegvideo: zo werkt termijnbetaling voor bouwbedrijven">
+                <source src="/videos/homepage-uitleg.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="vid-play" id="homeVideoPlay" aria-label="Video afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+            </div>
+            <script>
+              (function(){var v=document.getElementById('homeVideo'),b=document.getElementById('homeVideoPlay');if(!v||!b)return;
+                b.addEventListener('click',function(){v.play();});
+                v.addEventListener('play',function(){b.style.display='none';});
+                v.addEventListener('ended',function(){b.style.display='';});
+              })();
+            </script>
+          </figure>
+        </div>
+        <div class="mt-10 text-center"><a href="/aanvraag" class="inline-flex btn-primary px-8 py-4 rounded-lg font-bold text-lg">Plan een vrijblijvende demo</a></div>
+      </div>
+    </section>
+
+    <!-- ========== WHY TERMIJNPARTNER EXISTS ========== -->
+    <section id="missie" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div class="reveal">
+            <p class="inline-flex items-center gap-2 text-sm font-semibold text-brand-gold uppercase tracking-wider mb-4">
+              <span class="w-8 h-px bg-brand-gold"></span>
+              Waarom TermijnPartner bestaat
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-black tracking-tight leading-tight">
+              Wij zagen ondernemers jaarlijks duizenden euro's aan omzet mislopen.
+            </h2>
+            <div class="brand-story-quote mt-8 pl-6">
+              <p class="text-lg text-brand-dark-grey/80 leading-relaxed">
+                Niet omdat hun product of dienst niet goed genoeg was. Maar omdat klanten grote bedragen niet in één keer wilden betalen — en ondernemers geen eenvoudige manier hadden om dat op te lossen.
+              </p>
+            </div>
+            <p class="mt-6 text-brand-dark-grey/80 leading-relaxed">
+              Daarom hebben wij TermijnPartner opgericht: een platform waarmee jij termijnbetalingen aanbiedt, je verkoopproces beheert en meer klanten over de streep trekt — zonder dat jij op je geld hoeft te wachten.
+            </p>
+            <p class="mt-4 text-sm font-semibold text-brand-gold">Gebouwd door ondernemers, voor ondernemers.</p>
+          </div>
+          <div class="reveal reveal-delay-2 hidden lg:block">
+            <div class="missie-photo rounded-2xl overflow-hidden shadow-xl">
+              <div class="photo-bg photo-bg-missie w-full h-full" role="img" aria-label="Weer een klant die afhaakt op de prijs? TermijnPartner in gesprek met klanten"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONFIGURATOR (embed) ========== -->
+    <section id="configurator-demo" class="py-16 lg:py-24 bg-brand-light-grey" style="border-bottom:1px solid #e6dfd0">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl sm:text-4xl text-brand-black tracking-tight gold-accent reveal">Probeer zelf: zo stelt jouw klant een dakkapel samen</h2>
+        <p class="mt-4 text-brand-dark-grey/80 max-w-2xl reveal">Kies type, afmetingen en kleur en zie direct het maandbedrag. Zo ervaart een klant van een dakkapelbedrijf de configurator, per bedrijf gebouwd in de eigen huisstijl.</p>
+        <p class="cfg-hint"><span class="cfg-dot" aria-hidden="true"></span>Interactieve demo: klik zelf door de configurator heen en zie het maandbedrag direct veranderen.</p>
+        <div class="mt-10 reveal" style="border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(28,27,25,.18);background:#fff">
+          <script src="https://configurator.termijnpartner.nl/embed.js" data-company="termijnpartner" data-title="Dakkapel configureren" async></script>
+        </div>
+        <p class="mt-6 text-sm text-brand-dark-grey/60">Meer weten over een configurator voor jouw bedrijf? Lees <a href="/3d-configurator-bouwbedrijven.html" class="text-brand-gold font-semibold underline underline-offset-2">3D-configurator voor bouwbedrijven</a>.</p>
       </div>
     </section>
 
@@ -380,72 +450,16 @@
 </script>
     </section>
 
-    <!-- ========== UITLEGVIDEO'S ========== -->
-    <section id="uitleg-video" class="py-16 lg:py-24 bg-white">
+    <!-- ========== CONFIGURATOR AANBOUW (embed) ========== -->
+    <section id="configurator-aanbouw" class="py-16 lg:py-24 bg-white" style="border-bottom:1px solid #e6dfd0">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl sm:text-4xl text-brand-black tracking-tight gold-accent reveal">Zie hoe het werkt voor bouwbedrijven!</h2>
-        <p class="mt-4 text-brand-dark-grey/80 max-w-2xl reveal">Een korte video: wat er met offertes gebeurt en hoe termijnbetaling dat verandert, met het aankoopbedrag vooraf voor jou.</p>
-        <div class="vid-grid mt-10" style="grid-template-columns:1fr">
-          <figure class="vid-card reveal">
-            <div class="vid-wrap">
-              <video id="homeVideo" controls preload="none" playsinline poster="/videos/homepage-uitleg.jpg" aria-label="Uitlegvideo: zo werkt termijnbetaling voor bouwbedrijven">
-                <source src="/videos/homepage-uitleg.mp4" type="video/mp4">
-              </video>
-              <button type="button" class="vid-play" id="homeVideoPlay" aria-label="Video afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-            </div>
-            <script>
-              (function(){var v=document.getElementById('homeVideo'),b=document.getElementById('homeVideoPlay');if(!v||!b)return;
-                b.addEventListener('click',function(){v.play();});
-                v.addEventListener('play',function(){b.style.display='none';});
-                v.addEventListener('ended',function(){b.style.display='';});
-              })();
-            </script>
-          </figure>
+        <h2 class="text-3xl sm:text-4xl text-brand-black tracking-tight gold-accent reveal">Probeer zelf: zo stelt jouw klant een aanbouw samen</h2>
+        <p class="mt-4 text-brand-dark-grey/80 max-w-2xl reveal">Kies breedte en diepte en zie direct het maandbedrag. Zo ervaart een klant van een aanbouw- of uitbouwbedrijf de configurator, per bedrijf gebouwd in de eigen huisstijl.</p>
+        <p class="cfg-hint"><span class="cfg-dot" aria-hidden="true"></span>Interactieve demo: klik zelf door de configurator heen en zie het maandbedrag direct veranderen.</p>
+        <div class="mt-10 reveal" style="width:min(1320px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(28,27,25,.18);background:#fff">
+          <script src="https://configurator.termijnpartner.nl/embed.js" data-company="termijnpartner-aanbouw" data-title="Aanbouw configureren" async></script>
         </div>
-        <div class="mt-10 text-center"><a href="/aanvraag" class="inline-flex btn-primary px-8 py-4 rounded-lg font-bold text-lg">Plan een vrijblijvende demo</a></div>
-      </div>
-    </section>
-
-    <!-- ========== WHY TERMIJNPARTNER EXISTS ========== -->
-    <section id="missie" class="py-16 lg:py-24 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <div class="reveal">
-            <p class="inline-flex items-center gap-2 text-sm font-semibold text-brand-gold uppercase tracking-wider mb-4">
-              <span class="w-8 h-px bg-brand-gold"></span>
-              Waarom TermijnPartner bestaat
-            </p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-black tracking-tight leading-tight">
-              Wij zagen ondernemers jaarlijks duizenden euro's aan omzet mislopen.
-            </h2>
-            <div class="brand-story-quote mt-8 pl-6">
-              <p class="text-lg text-brand-dark-grey/80 leading-relaxed">
-                Niet omdat hun product of dienst niet goed genoeg was. Maar omdat klanten grote bedragen niet in één keer wilden betalen — en ondernemers geen eenvoudige manier hadden om dat op te lossen.
-              </p>
-            </div>
-            <p class="mt-6 text-brand-dark-grey/80 leading-relaxed">
-              Daarom hebben wij TermijnPartner opgericht: een platform waarmee jij termijnbetalingen aanbiedt, je verkoopproces beheert en meer klanten over de streep trekt — zonder dat jij op je geld hoeft te wachten.
-            </p>
-            <p class="mt-4 text-sm font-semibold text-brand-gold">Gebouwd door ondernemers, voor ondernemers.</p>
-          </div>
-          <div class="reveal reveal-delay-2 hidden lg:block">
-            <div class="missie-photo rounded-2xl overflow-hidden shadow-xl">
-              <div class="photo-bg photo-bg-missie w-full h-full" role="img" aria-label="Weer een klant die afhaakt op de prijs? TermijnPartner in gesprek met klanten"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CONFIGURATOR (embed) ========== -->
-    <section id="configurator-demo" class="py-16 lg:py-24 bg-brand-light-grey" style="border-bottom:1px solid #e6dfd0">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl sm:text-4xl text-brand-black tracking-tight gold-accent reveal">Probeer zelf: zo stelt jouw klant een dakkapel samen</h2>
-        <p class="mt-4 text-brand-dark-grey/80 max-w-2xl reveal">Kies type, afmetingen en kleur en zie direct het maandbedrag. Zo ervaart een klant van een dakkapelbedrijf de configurator, per bedrijf gebouwd in de eigen huisstijl.</p>
-        <div class="mt-10 reveal" style="border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(28,27,25,.18);background:#fff">
-          <script src="https://configurator.termijnpartner.nl/embed.js" data-company="termijnpartner" data-title="Dakkapel configureren" async></script>
-        </div>
-        <p class="mt-6 text-sm text-brand-dark-grey/60">Meer weten over een configurator voor jouw bedrijf? Lees <a href="/3d-configurator-bouwbedrijven.html" class="text-brand-gold font-semibold underline underline-offset-2">3D-configurator voor bouwbedrijven</a>.</p>
+        <p class="mt-6 text-sm text-brand-dark-grey/60">Meer weten? Lees over de <a href="/configurator-aanbouw.html" class="text-brand-gold font-semibold underline underline-offset-2">aanbouw-configurator</a>.</p>
       </div>
     </section>
 
