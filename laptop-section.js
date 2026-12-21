@@ -5,7 +5,7 @@
   var kO = document.getElementById('kOmzet'), kA = document.getElementById('kAkkoord'), kN = document.getElementById('kAantal');
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function nl(n) { return n.toLocaleString('nl-NL'); }
-  function set(p) { kO.textContent = '\u20ac ' + nl(Math.round(p * 96000)); kA.textContent = Math.round(p * 68) + '%'; kN.textContent = Math.round(p * 6); }
+  function set(p) { kO.textContent = '\u20ac ' + nl(Math.round(p * 450000)); kA.textContent = Math.round(p * 68) + '%'; kN.textContent = Math.round(p * 6); }
   var started = false;
   function run() {
     if (started) return; started = true;
