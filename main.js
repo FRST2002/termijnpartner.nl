@@ -442,3 +442,24 @@
   document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); btn.focus(); } });
 })();
+
+/* Aanwijzing "klik zelf" op embedded configurators: verdwijnt bij eerste klik in de iframe of na 12 s in beeld */
+(function () {
+  var taps = document.querySelectorAll('.cfg-tap');
+  if (!taps.length) return;
+  taps.forEach(function (tap) {
+    var box = tap.parentNode;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    var done = false;
+    function hide() { if (done) return; done = true; tap.classList.add('gone'); setTimeout(function () { tap.style.display = 'none'; }, 600); }
+    window.addEventListener('blur', function () {
+      setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'IFRAME' && box.contains(a)) hide(); }, 0);
+    });
+    if ('IntersectionObserver' in window) {
+      var t = null;
+      new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { if (!t && !done) t = setTimeout(hide, 12000); }
+      }, { threshold: 0.4 }).observe(box);
+    }
+  });
+})();
