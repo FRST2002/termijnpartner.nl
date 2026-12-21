@@ -452,6 +452,11 @@
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     var done = false;
     function hide() { if (done) return; done = true; tap.classList.add('gone'); setTimeout(function () { tap.style.display = 'none'; }, 600); }
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://configurator.termijnpartner.nl' || !e.data || e.data.type !== 'dakkapel:engage') return;
+      var f = box.querySelector('iframe');
+      if (f && e.source === f.contentWindow) hide();
+    });
     window.addEventListener('blur', function () {
       setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'IFRAME' && box.contains(a)) hide(); }, 0);
     });
