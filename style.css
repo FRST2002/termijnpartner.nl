@@ -1524,6 +1524,6 @@ nav[aria-label="Hoofdnavigatie"] a, nav[aria-label="Hoofdnavigatie"] .nav-dd-btn
 
 .vid-wrap{position:relative}
 .vid-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;background:#C9972B;color:#111;box-shadow:0 0 0 8px rgba(201,151,43,.28),0 12px 32px rgba(17,17,17,.4);transition:transform .15s,background .15s,box-shadow .15s}
-.vid-play svg{width:38px;height:38px;margin-left:5px}
+.vid-play svg{width:38px;height:38px;margin:0}
 .vid-play:hover{background:#d4a84a;transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 0 12px rgba(201,151,43,.3),0 14px 36px rgba(17,17,17,.45)}
 .vid-play:focus-visible{outline:3px solid #fff;outline-offset:4px}
