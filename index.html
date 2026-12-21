@@ -162,7 +162,7 @@
   <link rel="stylesheet" href="tailwind-built.css">
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="bg-brand-white text-brand-dark-grey antialiased">
 
@@ -267,6 +267,117 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ========== LAPTOP-SCROLLSECTIE ========== -->
+    <section id="lp" aria-label="Zo ziet meer omzet eruit">
+<div class="track" id="track">
+    <div class="stage">
+      <div class="caption">
+        <div class="cap on" data-i="0"><small>Scroll naar beneden</small><h2>Zo ziet <em>meer omzet</em> eruit</h2></div>
+        <div class="cap" data-i="1"><small>Meer offertes akkoord</small><h2>Klanten die anders afhaakten, <em>zeggen ja</em></h2></div>
+        <div class="cap" data-i="2"><small>Voorbeeld: dakkapel van €16.000</small><h2>Klant betaalt vanaf €89 per maand. Jij ontvangt <em>tot 100% vooraf</em></h2></div>
+        <div class="cap" data-i="3"><small>TermijnPartner</small><h2>Klaar om dit ook <em>voor jouw bedrijf</em> te zien?</h2><a class="btn" href="/aanvraag">Plan een vrijblijvende demo</a></div>
+      </div>
+
+      <div class="cam" id="cam">
+        <div class="rig" id="rig">
+          <div class="glow" id="glow"></div>
+          <div class="base"></div>
+          <div class="lid" id="lid">
+            <div class="face back"><b translate="no">TermijnPartner</b></div>
+            <div class="face front">
+              <div class="screen">
+                <div class="dash">
+                  <aside class="side">
+                    <div class="lg" translate="no">Termijn<span>Partner</span></div>
+                    <div class="i a">Dashboard</div>
+                    <div class="i">Offertes</div>
+                    <div class="i">Financiering</div>
+                    <div class="i">Klanten</div>
+                  </aside>
+                  <section class="main">
+                    <div class="hd"><b>Dashboard</b><span>Voorbeeld dakkapelbedrijf</span></div>
+                    <div class="kpis">
+                      <div class="k gold"><small>Extra omzet dit jaar</small><strong id="kOmzet">€ 0</strong><em>+38% t.o.v. vorig jaar</em></div>
+                      <div class="k"><small>Offertes akkoord</small><strong id="kAkkoord">0%</strong><em>meer dan voorheen</em></div>
+                      <div class="k"><small>Gefinancierd</small><strong id="kAantal">0</strong><em>opdrachten</em></div>
+                    </div>
+                    <div class="row">
+                      <div class="chart">
+                        <small>Extra omzet per maand</small>
+                        <div class="bars" id="bars">
+                          <span class="lo" data-h="22"></span><span class="lo" data-h="28"></span><span data-h="40"></span><span data-h="48"></span><span data-h="62"></span><span data-h="58"></span><span data-h="78"></span><span data-h="92"></span>
+                        </div>
+                        <div class="mon"><i>mei</i><i>jun</i><i>jul</i><i>aug</i><i>sep</i><i>okt</i><i>nov</i><i>dec</i></div>
+                      </div>
+                      <div class="deal" id="deal">
+                        <small>Nieuwe opdracht</small>
+                        <div class="t">Dakkapel achterzijde</div>
+                        <div class="big">€ 16.000 <u>opdracht</u></div>
+                        <div class="p"><span>Klant betaalt</span><b>vanaf €89 p/m</b></div>
+                        <div class="p"><span>Jij ontvangt</span><b>tot 100% vooraf</b></div>
+                        <span class="chip">Financiering akkoord</span>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+(function(){
+  var track=document.getElementById('track'),cam=document.getElementById('cam'),lid=document.getElementById('lid'),
+      glow=document.getElementById('glow'),caps=[].slice.call(document.querySelectorAll('.cap')),
+      bars=[].slice.call(document.querySelectorAll('#bars span')),deal=document.getElementById('deal'),
+      kO=document.getElementById('kOmzet'),kA=document.getElementById('kAkkoord'),kN=document.getElementById('kAantal');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cl(x){return Math.max(0,Math.min(1,x))}
+  function seg(p,a,b){return cl((p-a)/(b-a))}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function out(t){return 1-Math.pow(1-t,3)}
+  function nl(n){return n.toLocaleString('nl-NL')}
+  function render(p){
+    if(reduce)p=.8;
+    // 0 - .30: laptop gaat open
+    var o=ease(seg(p,.02,.32));
+    lid.style.transform='rotateX('+(90-o*(90+8))+'deg)';
+    glow.style.opacity=o;
+    // camera: van boven kijken, naar voren komen
+    var tilt=26-o*18-seg(p,.32,.8)*4;
+    var z=1+seg(p,.3,.78)*.07-seg(p,.84,1)*.22;
+    var up=seg(p,.84,1)*7;
+    cam.style.transform='translateY('+(up-(1-o)*10)+'vh) scale('+z+') rotateX('+tilt+'deg)';
+    // dashboard
+    var d=out(seg(p,.34,.58));
+    kO.textContent='€ '+nl(Math.round(d*96000));
+    kA.textContent=Math.round(d*68)+'%';
+    kN.textContent=Math.round(d*6);
+    bars.forEach(function(b,i){var s=out(seg(p,.36+i*.018,.5+i*.018));b.style.height=(s*(+b.dataset.h))+'%'});
+    var c=out(seg(p,.55,.68));
+    deal.style.opacity=c;deal.style.transform='translateY('+((1-c)*2)+'cqw)';
+    // teksten
+    var i=p<.12?0:p<.5?1:p<.84?2:3;
+    caps.forEach(function(e,k){e.classList.toggle('on',k===i)});
+  }
+  var tick=false;
+  function onScroll(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      tick=false;
+      var r=track.getBoundingClientRect(),max=track.offsetHeight-window.innerHeight;
+      render(cl(-r.top/max));
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  render(0);onScroll();
+})();
+</script>
     </section>
 
     <!-- ========== UITLEGVIDEO'S ========== -->
