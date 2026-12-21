@@ -1598,7 +1598,7 @@ nav[aria-label="Hoofdnavigatie"] a, nav[aria-label="Hoofdnavigatie"] .nav-dd-btn
 @media (max-width:640px){#lp .cam{margin-top:10vh;--w:86vw}}
 
 /* Aanwijzing "klik zelf" over embedded configurators */
-.cfg-tap{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;transition:opacity .5s}
+.cfg-tap{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;background:rgba(17,17,17,.14);-webkit-tap-highlight-color:transparent;transition:opacity .25s}
 .cfg-tap.gone{opacity:0}
 .cfg-hand{position:relative;width:84px;height:84px;border-radius:50%;background:#C9972B;color:#111;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(17,17,17,.4)}
 .cfg-hand svg{width:42px;height:42px;animation:cfgTap 1.6s ease-in-out infinite;transform-origin:50% 90%}

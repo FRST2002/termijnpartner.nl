@@ -443,28 +443,19 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); btn.focus(); } });
 })();
 
-/* Aanwijzing "klik zelf" op embedded configurators: verdwijnt bij eerste klik in de iframe of na 12 s in beeld */
+/* Aanwijzing "klik zelf" op embedded configurators: de eerste klik/tik haalt alleen de aanwijzing weg, daarna werkt de configurator */
 (function () {
-  var taps = document.querySelectorAll('.cfg-tap');
-  if (!taps.length) return;
-  taps.forEach(function (tap) {
+  document.querySelectorAll('.cfg-tap').forEach(function (tap) {
     var box = tap.parentNode;
     if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
     var done = false;
-    function hide() { if (done) return; done = true; tap.classList.add('gone'); setTimeout(function () { tap.style.display = 'none'; }, 600); }
+    function hide() { if (done) return; done = true; tap.style.opacity = '0'; tap.style.pointerEvents = 'none'; setTimeout(function () { tap.style.display = 'none'; }, 300); }
+    tap.addEventListener('pointerdown', function (e) { e.preventDefault(); hide(); });
+    tap.addEventListener('click', hide);
     window.addEventListener('message', function (e) {
       if (e.origin !== 'https://configurator.termijnpartner.nl' || !e.data || e.data.type !== 'dakkapel:engage') return;
       var f = box.querySelector('iframe');
       if (f && e.source === f.contentWindow) hide();
     });
-    window.addEventListener('blur', function () {
-      setTimeout(function () { var a = document.activeElement; if (a && a.tagName === 'IFRAME' && box.contains(a)) hide(); }, 0);
-    });
-    if ('IntersectionObserver' in window) {
-      var t = null;
-      new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) { if (!t && !done) t = setTimeout(hide, 12000); }
-      }, { threshold: 0.4 }).observe(box);
-    }
   });
 })();
