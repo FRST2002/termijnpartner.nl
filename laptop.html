@@ -3,121 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zo werkt TermijnPartner | Scroll en zie het dashboard</title>
-  <meta name="description" content="Scroll en zie hoe een dakkapelbedrijf met TermijnPartner meer offertes omzet in opdrachten.">
+  <title>Zo ziet meer omzet eruit | TermijnPartner</title>
+  <meta name="description" content="Zie hoe een dakkapelbedrijf met TermijnPartner meer offertes omzet in opdrachten.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.termijnpartner.nl/laptop.html">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--gold:#C9972B;--gold-l:#d4a84a;--gold-d:#a67d22;--black:#111;--cream:#FAF7F1;--grey:#3a3733}
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{background:var(--black)}
-    body{font-family:Manrope,system-ui,sans-serif;color:#fff;background:var(--black);-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-
-    .top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px)}
-    .logo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.25rem}
-    .logo span{color:var(--gold)}
-    .top .btn{font-size:.9rem;padding:10px 18px}
-    .btn{display:inline-flex;align-items:center;background:var(--gold);color:#111;font-weight:800;border-radius:10px;padding:16px 30px;font-size:1.05rem;transition:background .15s,transform .15s}
-    .btn:hover{background:var(--gold-l);transform:translateY(-1px)}
-
-    /* scroll-ruimte + vast podium */
-    .track{height:480vh;position:relative}
-    .stage{perspective:2200px;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;
-      background:radial-gradient(ellipse at 50% 38%,#2b2519 0%,#171512 55%,#0d0c0b 100%)}
-    .caption{position:absolute;left:0;right:0;top:12vh;text-align:center;padding:0 24px;pointer-events:none}
-    .cap{position:absolute;left:0;right:0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .45s}
-    .cap.on{opacity:1;transform:none}
-    .cap small{display:block;color:var(--gold);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-    .cap h1,.cap h2{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(1.6rem,4.2vw,3rem);line-height:1.1;letter-spacing:-.01em;max-width:18em;margin:0 auto}
-    .cap h1 em,.cap h2 em{color:var(--gold);font-style:normal}
-    .cap .btn{margin-top:22px;pointer-events:auto}
-
-    .cam{--w:min(780px,88vw);width:var(--w);margin-top:20vh;transform-style:preserve-3d;will-change:transform}
-    .rig{position:relative;width:var(--w);height:calc(var(--w)*.62);transform-style:preserve-3d}
-    .lid{position:absolute;left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%;transform-style:preserve-3d}
-    .lid .face{position:absolute;inset:0;border-radius:16px 16px 6px 6px;backface-visibility:hidden}
-    .lid .back{transform:rotateY(180deg);background:linear-gradient(160deg,#cfd1d4,#8d9096);display:flex;align-items:center;justify-content:center}
-    .lid .back i{width:14%;height:2px;background:none}
-    .lid .back b{display:inline-block;transform:rotate(180deg);font-family:Fraunces,Georgia,serif;color:#5b5e63;font-size:calc(var(--w)*.035);letter-spacing:.02em}
-    .lid .front{background:#0b0b0b;padding:2.2% 2.2% 3.4%;box-shadow:0 0 0 2px #2a2a2c inset}
-    .screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:var(--cream);color:#1c1b19;container-type:inline-size}
-    .base{position:absolute;left:-3%;right:-3%;top:100%;height:calc(var(--w)*.62*.62);transform-origin:50% 0;transform:rotateX(90deg);
-      background:linear-gradient(#dcdde0,#b4b6ba);border-radius:6px 6px 18px 18px;box-shadow:0 40px 80px rgba(0,0,0,.6)}
-    .base:before{content:"";position:absolute;left:50%;top:0;width:18%;height:5%;transform:translateX(-50%);background:#a2a4a8;border-radius:0 0 10px 10px}
-    .base:after{content:"";position:absolute;left:12%;right:12%;top:14%;bottom:30%;background:repeating-linear-gradient(90deg,#9c9ea3 0 2px,transparent 2px 7%),#c3c5c9;border-radius:6px;opacity:.55}
-    .glow{position:absolute;left:50%;top:100%;width:130%;height:40%;transform:translate(-50%,-30%);background:radial-gradient(ellipse,rgba(201,151,43,.28),transparent 65%);opacity:0;pointer-events:none}
-
-    /* dashboard (schaalt mee met het scherm via cqw) */
-    .dash{position:absolute;inset:0;display:grid;grid-template-columns:15cqw 1fr;font-size:1.45cqw}
-    .side{background:#111;color:#fff;padding:2.2cqw 1.4cqw;display:flex;flex-direction:column;gap:1.2cqw}
-    .side .lg{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.45cqw;margin-bottom:1cqw}
-    .side .lg span{color:var(--gold)}
-    .side div.i{padding:.8cqw 1cqw;border-radius:.8cqw;color:#b9b5ad;font-weight:600}
-    .side div.i.a{background:rgba(201,151,43,.18);color:var(--gold-l)}
-    .main{padding:2cqw 2.4cqw;display:flex;flex-direction:column;gap:1.5cqw;min-width:0}
-    .hd{display:flex;justify-content:space-between;align-items:center}
-    .hd b{font-size:2.1cqw;font-family:Fraunces,Georgia,serif}
-    .hd span{font-size:1.1cqw;background:#fff;border:1px solid #e8e1d3;border-radius:2cqw;padding:.4cqw 1.2cqw;color:#7a7468;font-weight:700}
-    .kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.3cqw}
-    .k{background:#fff;border:1px solid #ece5d6;border-radius:1.2cqw;padding:1.4cqw}
-    .k small{display:block;color:#7a7468;font-weight:700;font-size:1.1cqw}
-    .k strong{display:block;font-family:Fraunces,Georgia,serif;font-size:3.3cqw;line-height:1.1;margin-top:.5cqw}
-    .k.gold{background:#111;color:#fff;border-color:#111}
-    .k.gold small{color:#cdb98a}.k.gold strong{color:var(--gold)}
-    .k em{display:inline-block;margin-top:.5cqw;font-style:normal;font-weight:800;font-size:1.05cqw;color:#2e8b57}
-    .k.gold em{color:#7fd6a2}
-    .row{display:grid;grid-template-columns:1.25fr 1fr;gap:1.3cqw;flex:1;min-height:0}
-    .chart{background:#fff;border:1px solid #ece5d6;border-radius:1.2cqw;padding:1.4cqw;display:flex;flex-direction:column}
-    .chart small{color:#7a7468;font-weight:700;font-size:1.1cqw}
-    .bars{flex:1;display:flex;align-items:flex-end;gap:1cqw;margin-top:1cqw;border-bottom:1px solid #ece5d6}
-    .bars span{flex:1;background:linear-gradient(var(--gold-l),var(--gold-d));border-radius:.5cqw .5cqw 0 0;height:0;position:relative}
-    .bars span.lo{background:#e6dcc3}
-    .mon{display:flex;gap:1cqw;margin-top:.5cqw;color:#9a9385;font-size:.95cqw;font-weight:700}
-    .mon i{flex:1;text-align:center;font-style:normal}
-    .deal{background:#fff;border:1px solid #ece5d6;border-radius:1.2cqw;padding:1.4cqw;display:flex;flex-direction:column;gap:.9cqw;opacity:0;transform:translateY(2cqw)}
-    .deal small{color:#7a7468;font-weight:700;font-size:1.1cqw}
-    .deal .t{font-weight:800;font-size:1.7cqw}
-    .deal .big{font-family:Fraunces,Georgia,serif;font-size:3.4cqw;font-weight:700;line-height:1}
-    .deal .big u{text-decoration:none;font-size:1.3cqw;font-family:Manrope,sans-serif;font-weight:700;color:#7a7468}
-    .deal .p{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:.9cqw;padding:.9cqw 1.1cqw;font-weight:700;font-size:1.2cqw}
-    .deal .p b{color:var(--gold-d);font-size:1.5cqw}
-    .chip{align-self:flex-start;background:rgba(46,139,87,.14);color:#2e8b57;font-weight:800;font-size:1.1cqw;border-radius:2cqw;padding:.4cqw 1.1cqw}
-
-    @media (max-width:640px){
-      .caption{top:11vh}
-      .cam{--w:94vw;margin-top:16vh}
-    }
-    @media (prefers-reduced-motion:reduce){.cap{transition:none}}
-  </style>
+  <link rel="stylesheet" href="tailwind-built.css">
+  <link rel="stylesheet" href="style.css?v=20">
+  <style>body{margin:0;background:#0d0c0b;font-family:Manrope,system-ui,sans-serif}#lp{min-height:100vh;display:flex;align-items:center}</style>
 </head>
 <body>
-  <header class="top">
-    <a class="logo" href="/" translate="no">Termijn<span>Partner</span></a>
-    <a class="btn" href="/aanvraag">Vrijblijvende demo</a>
-  </header>
-
-  <div class="track" id="track">
-    <div class="stage">
-      <div class="caption">
-        <div class="cap on" data-i="0"><small>Scroll naar beneden</small><h1>Zo ziet <em>meer omzet</em> eruit</h1></div>
-        <div class="cap" data-i="1"><small>Meer offertes akkoord</small><h2>Klanten die anders afhaakten, <em>zeggen ja</em></h2></div>
-        <div class="cap" data-i="2"><small>Voorbeeld: dakkapel van €16.000</small><h2>Klant betaalt vanaf €89 per maand. Jij ontvangt <em>tot 100% vooraf</em></h2></div>
-        <div class="cap" data-i="3"><small>TermijnPartner</small><h2>Klaar om dit ook <em>voor jouw bedrijf</em> te zien?</h2><a class="btn" href="/aanvraag">Plan een vrijblijvende demo</a></div>
-      </div>
-
-      <div class="cam" id="cam">
-        <div class="rig" id="rig">
-          <div class="glow" id="glow"></div>
-          <div class="base"></div>
-          <div class="lid" id="lid">
-            <div class="face back"><b translate="no">TermijnPartner</b></div>
-            <div class="face front">
-              <div class="screen">
+  <main>
+    <section id="lp" class="py-16 lg:py-24" aria-label="Zo ziet meer omzet eruit">
+      <div class="lp-wrap">
+        <span class="lp-eyebrow">Voorbeeld: dakkapel van &euro;16.000</span>
+        <h2>Zo ziet <em>meer omzet</em> eruit</h2>
+        <div class="lp-stage">
+          <div class="lp-cam">
+            <div class="rig">
+              <div class="glow"></div>
+              <div class="base"></div>
+              <div class="lid">
+                <div class="face back"><b translate="no">TermijnPartner</b></div>
+                <div class="face front">
+                  <div class="screen">
                 <div class="dash">
                   <aside class="side">
                     <div class="lg" translate="no">Termijn<span>Partner</span></div>
@@ -136,12 +48,12 @@
                     <div class="row">
                       <div class="chart">
                         <small>Extra omzet per maand</small>
-                        <div class="bars" id="bars">
-                          <span class="lo" data-h="22"></span><span class="lo" data-h="28"></span><span data-h="40"></span><span data-h="48"></span><span data-h="62"></span><span data-h="58"></span><span data-h="78"></span><span data-h="92"></span>
+                        <div class="bars">
+                          <span class="lo" style="--h:22%"></span><span class="lo" style="--h:28%"></span><span style="--h:40%"></span><span style="--h:48%"></span><span style="--h:62%"></span><span style="--h:58%"></span><span style="--h:78%"></span><span style="--h:92%"></span>
                         </div>
                         <div class="mon"><i>mei</i><i>jun</i><i>jul</i><i>aug</i><i>sep</i><i>okt</i><i>nov</i><i>dec</i></div>
                       </div>
-                      <div class="deal" id="deal">
+                      <div class="deal">
                         <small>Nieuwe opdracht</small>
                         <div class="t">Dakkapel achterzijde</div>
                         <div class="big">€ 16.000 <u>opdracht</u></div>
@@ -153,61 +65,20 @@
                   </section>
                 </div>
               </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+        <ul class="lp-steps">
+          <li><b>Meer offertes <em>akkoord</em></b><span>Klanten die anders afhaakten, zeggen ja.</span></li>
+          <li><b>Klant betaalt <em>vanaf &euro;89</em> per maand</b><span>Voorbeeld: een dakkapel van &euro;16.000.</span></li>
+          <li><b>Jij ontvangt <em>tot 100%</em> vooraf</b><span>Je weet voordat je begint dat het geld er is.</span></li>
+        </ul>
+        <div class="lp-cta"><a class="lp-btn" href="/aanvraag">Plan een vrijblijvende demo</a></div>
       </div>
-    </div>
-  </div>
-
-<script>
-(function(){
-  var track=document.getElementById('track'),cam=document.getElementById('cam'),lid=document.getElementById('lid'),
-      glow=document.getElementById('glow'),caps=[].slice.call(document.querySelectorAll('.cap')),
-      bars=[].slice.call(document.querySelectorAll('#bars span')),deal=document.getElementById('deal'),
-      kO=document.getElementById('kOmzet'),kA=document.getElementById('kAkkoord'),kN=document.getElementById('kAantal');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function cl(x){return Math.max(0,Math.min(1,x))}
-  function seg(p,a,b){return cl((p-a)/(b-a))}
-  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
-  function out(t){return 1-Math.pow(1-t,3)}
-  function nl(n){return n.toLocaleString('nl-NL')}
-  function render(p){
-    if(reduce)p=.8;
-    // 0 - .30: laptop gaat open
-    var o=ease(seg(p,.02,.32));
-    lid.style.transform='rotateX('+(90-o*(90+8))+'deg)';
-    glow.style.opacity=o;
-    // camera: van boven kijken, naar voren komen
-    var tilt=26-o*18-seg(p,.32,.8)*4;
-    var z=1+seg(p,.3,.78)*.07-seg(p,.84,1)*.22;
-    var up=seg(p,.84,1)*7;
-    cam.style.transform='translateY('+(up-(1-o)*10)+'vh) scale('+z+') rotateX('+tilt+'deg)';
-    // dashboard
-    var d=out(seg(p,.34,.58));
-    kO.textContent='€ '+nl(Math.round(d*96000));
-    kA.textContent=Math.round(d*68)+'%';
-    kN.textContent=Math.round(d*6);
-    bars.forEach(function(b,i){var s=out(seg(p,.36+i*.018,.5+i*.018));b.style.height=(s*(+b.dataset.h))+'%'});
-    var c=out(seg(p,.55,.68));
-    deal.style.opacity=c;deal.style.transform='translateY('+((1-c)*2)+'cqw)';
-    // teksten
-    var i=p<.12?0:p<.5?1:p<.84?2:3;
-    caps.forEach(function(e,k){e.classList.toggle('on',k===i)});
-  }
-  var tick=false;
-  function onScroll(){
-    if(tick)return;tick=true;
-    requestAnimationFrame(function(){
-      tick=false;
-      var r=track.getBoundingClientRect(),max=track.offsetHeight-window.innerHeight;
-      render(cl(-r.top/max));
-    });
-  }
-  window.addEventListener('scroll',onScroll,{passive:true});
-  window.addEventListener('resize',onScroll);
-  render(0);onScroll();
-})();
-</script>
+    </section>
+  </main>
+  <script src="laptop-section.js" defer></script>
 </body>
 </html>
