@@ -36,6 +36,9 @@ Every page on this site supports Markdown content negotiation: request any URL w
 - Dormer (dakkapel) companies: https://www.termijnpartner.nl/branche-dakkapellen.html
 - Extension and annex (aanbouw/uitbouw) companies: https://www.termijnpartner.nl/branche-aanbouw-uitbouw.html
 - Canopy and veranda companies: https://www.termijnpartner.nl/branche-overkappingen.html
+- Financiering aanbieden als dakkapelbedrijf: de complete gids: https://www.termijnpartner.nl/dakkapelbedrijf-financiering-aanbieden.html
+- Financiering aanbieden als aanbouw- of uitbouwbedrijf: de gids: https://www.termijnpartner.nl/aanbouwbedrijf-financiering-aanbieden.html
+- Financiering aanbieden als overkapping- of verandabedrijf: de gids: https://www.termijnpartner.nl/verandabedrijf-financiering-aanbieden.html
 - Overview for construction: https://www.termijnpartner.nl/branche-bouw.html
 - The business keeps its own CRM; only the financing applications run through TermijnPartner's system.
 
